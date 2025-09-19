@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Settings - PFMS</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="budgets.html">
+	<link rel="stylesheet" href="settings.html">
+	<link rel="stylesheet" href="accounts.html">
+	<link rel="stylesheet" href="transaction.html">
+	<link rel="stylesheet" href="dashboard.html">
+	<style>
+		:root {
+			--primary: #4361ee;
+			--primary-light: #4895ef;
+			--primary-dark: #3a0ca3;
+			--success: #4cc9f0;
+			--success-dark: #3f8efc;
+			--danger: #f72585;
+			--danger-light: #ff758f;
+			--warning: #f8961e;
+			--info: #90e0ef;
+			--light: #f8f9fa;
+			--dark: #212529;
+			--gray-100: #f8f9fa;
+			--gray-200: #e9ecef;
+			--gray-300: #dee2e6;
+			--gray-400: #ced4da;
+			--gray-500: #adb5bd;
+			--gray-600: #6c757d;
+			--gray-700: #495057;
+			--gray-800: #343a40;
+			--gray-900: #212529;
+			--body-bg: #f0f2f5;
+			--sidebar-width: 250px;
+			--header-height: 70px;
+			--card-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+			--transition: all 0.3s ease;
+			--border-radius: 10px;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			background-color: var(--body-bg);
+			color: var(--gray-800);
+			line-height: 1.6;
+			overflow-x: hidden;
+			min-height: 100vh;
+			display: flex;
+		}
+
+		/* Sidebar Styles (reused) */
+		.sidebar {
+			width: var(--sidebar-width);
+			height: 100vh;
+			background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+			color: white;
+			position: fixed;
+			left: 0;
+			top: 0;
+			padding: 1.5rem 0;
+			z-index: 1000;
+			transition: var(--transition);
+			box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+			display: flex;
+			flex-direction: column;
+		}
+
+		.sidebar-header {
+			padding: 0 1.5rem 1.5rem;
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			margin-bottom: 1.5rem;
+		}
+
+		.sidebar-header h1 {
+			font-size: 1.5rem;
+			font-weight: 700;
+			margin: 0;
+		}
+
+		.sidebar-logo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: white;
+			color: var(--primary);
+			width: 38px;
+			height: 38px;
+			border-radius: 10px;
+			font-size: 1.25rem;
+			font-weight: bold;
+		}
+
+		.sidebar-menu {
+			list-style: none;
+			padding: 0 1rem;
+			flex-grow: 1;
+		}
+
+		.sidebar-menu-item {
+			margin-bottom: 0.5rem;
+			border-radius: var(--border-radius);
+			transition: var(--transition);
+		}
+
+		.sidebar-menu-item a {
+			display: flex;
+			align-items: center;
+			padding: 0.875rem 1rem;
+			color: rgba(255, 255, 255, 0.8);
+			text-decoration: none;
+			border-radius: var(--border-radius);
+			transition: var(--transition);
+			font-weight: 500;
+		}
+
+		.sidebar-menu-item a:hover {
+			background-color: rgba(255, 255, 255, 0.1);
+			color: white;
+		}
+
+		.sidebar-menu-item.active a {
+			background-color: white;
+			color: var(--primary);
+			font-weight: 600;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+		}
+
+		.sidebar-menu-item i {
+			margin-right: 0.75rem;
+			font-size: 1.125rem;
+			width: 20px;
+			text-align: center;
+		}
+
+		.sidebar-divider {
+			height: 1px;
+			background-color: rgba(255, 255, 255, 0.1);
+			margin: 1rem 1.5rem;
+		}
+
+		.sidebar-footer {
+			padding: 1rem 1.5rem;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			margin-top: auto;
+		}
+
+		.user-profile {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+		}
+
+		.user-avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: var(--gray-300);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: bold;
+			color: var(--primary-dark);
+			background-color: white;
+		}
+
+		.user-info {
+			flex-grow: 1;
+			line-height: 1.3;
+		}
+
+		.user-name {
+			font-weight: 600;
+			font-size: 0.9rem;
+		}
+
+		.user-role {
+			font-size: 0.75rem;
+			color: rgba(255, 255, 255, 0.7);
+		}
+
+		.logout-button {
+			color: white;
+			background: rgba(255, 255, 255, 0.1);
+			border: none;
+			border-radius: 50%;
+			width: 32px;
+			height: 32px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: var(--transition);
+		}
+
+		.logout-button:hover {
+			background: rgba(255, 255, 255, 0.2);
+		}
+
+		/* Main Content Styles (reused) */
+		.main-content {
+			flex-grow: 1;
+			margin-left: var(--sidebar-width);
+			width: calc(100% - var(--sidebar-width));
+			transition: var(--transition);
+		}
+
+		/* Header Styles (reused) */
+		.header {
+			height: var(--header-height);
+			background-color: white;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+			padding: 0 2rem;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			position: sticky;
+			top: 0;
+			z-index: 900;
+		}
+
+		.header-left {
+			display: flex;
+			align-items: center;
+		}
+
+		.menu-toggle {
+			display: none;
+			background: none;
+			border: none;
+			color: var(--gray-600);
+			font-size: 1.25rem;
+			cursor: pointer;
+			margin-right: 1rem;
+		}
+
+		.header-search {
+			position: relative;
+			width: 300px;
+		}
+
+		.header-search input {
+			width: 100%;
+			padding: 0.5rem 1rem 0.5rem 2.5rem;
+			border: 1px solid var(--gray-300);
+			border-radius: 50px;
+			font-size: 0.875rem;
+			transition: var(--transition);
+		}
+
+		.header-search input:focus {
+			outline: none;
+			border-color: var(--primary);
+			box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+		}
+
+		.header-search i {
+			position: absolute;
+			left: 1rem;
+			top: 50%;
+			transform: translateY(-50%);
+			color: var(--gray-500);
+		}
+
+		.header-right {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		.header-icon {
+			position: relative;
+			color: var(--gray-600);
+			font-size: 1.25rem;
+			cursor: pointer;
+			transition: var(--transition);
+		}
+
+		.header-icon:hover {
+			color: var(--primary);
+		}
+
+		.notification-badge {
+			position: absolute;
+			top: -5px;
+			right: -5px;
+			background-color: var(--danger);
+			color: white;
+			width: 18px;
+			height: 18px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.7rem;
+			font-weight: bold;
+		}
+
+		/* Settings Page Content */
+		.settings-page {
+			padding: 2rem;
+		}
+
+		.settings-title {
+			font-weight: 700;
+			font-size: 1.75rem;
+			color: var(--gray-900);
+			margin-bottom: 1.5rem;
+		}
+
+		.settings-section {
+			background-color: white;
+			border-radius: var(--border-radius);
+			box-shadow: var(--card-shadow);
+			padding: 1.5rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.settings-section-title {
+			font-size: 1.25rem;
+			font-weight: 600;
+			color: var(--gray-800);
+			margin-bottom: 1rem;
+			border-bottom: 1px solid var(--gray-200);
+			padding-bottom: 0.75rem;
+		}
+
+		.setting-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 0.75rem 0;
+			border-bottom: 1px solid var(--gray-200);
+		}
+
+		.setting-item:last-child {
+			border-bottom: none;
+		}
+
+		.setting-label {
+			color: var(--gray-700);
+			font-weight: 500;
+		}
+
+
+		.blog-list {
+			list-style: none;
+			padding: 0;
+		}
+
+		.blog-item {
+			margin-bottom: 1rem;
+			padding: 1rem;
+			border: 1px solid var(--gray-300);
+			border-radius: var(--border-radius);
+			background-color: var(--gray-100);
+		}
+
+		.blog-item h4 {
+			font-size: 1rem;
+			font-weight: 600;
+			color: var(--gray-800);
+			margin-bottom: 0.5rem;
+		}
+
+		.blog-item p {
+			font-size: 0.875rem;
+			color: var(--gray-600);
+			margin-bottom: 0.75rem;
+		}
+
+		.blog-item a {
+			color: var(--primary);
+			text-decoration: none;
+			font-size: 0.875rem;
+			font-weight: 500;
+			transition: var(--transition);
+		}
+
+		.blog-item a:hover {
+			text-decoration: underline;
+			color: var(--primary-dark);
+		}
+		#changePasswordForm{
+			display: none;
+		}
+		.form-group{
+			margin-bottom: 1rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin: 1rem;
+		}
+		#changePasswordBtn{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		.current-currency , .btn{
+			background-color: white;
+			padding: 0.5rem 1rem;
+			border: 1px solid black;
+			border-radius: 5px;
+		}
+
+		/* Media Queries */
+		@media (max-width: 768px) {
+			.sidebar {
+				transform: translateX(-100%);
+			}
+
+			.sidebar.active {
+				transform: translateX(0);
+			}
+
+			.main-content {
+				margin-left: 0;
+				width: 100%;
+			}
+
+			.menu-toggle {
+				display: block;
+			}
+
+			.header-search {
+				width: 200px;
+			}
+
+			.settings-page {
+				padding: 1.5rem 1rem;
+			}
+		}
+
+		@media (max-width: 576px) {
+			.header {
+				padding: 0 1rem;
+			}
+
+			.header-search {
+				display: none;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<%- include('partials/sidebar') %>
+
+
+		<div class="main-content">
+			<div class="header">
+				<div class="header-left">
+					<button class="menu-toggle">
+						<i class="fas fa-bars"></i>
+					</button>
+					<div class="header-search">
+						<i class="fas fa-search"></i>
+						<input type="text" placeholder="Search settings...">
+					</div>
+				</div>
+
+				<div class="header-right">
+					<div class="header-icon">
+					</div>
+					<div class="header-icon">
+					</div>
+				</div>
+			</div>
+
+			<div class="settings-page">
+				<h1 class="settings-title">Settings</h1>
+
+				<div class="settings-section">
+					<h2 class="settings-section-title">Account Settings</h2>
+					<div class="setting-item">
+						<div class="setting-label">Change Password</div>
+						<button class="btn btn-secondary btn-sm" id="changePasswordBtn">Change</button>
+					</div>
+					<form action="/api/user/change-password" method="post" id="changePasswordForm" >
+						<div class="form-group">
+							<label for="newPassword">New Password</label>
+							<input type="password" class="form-control" id="newPassword" name="newPassword">
+						</div>
+						<div class="form-group " id="changePasswordBtn">
+						<button type="submit" class="changePasswordBtn btn btn-primary btn-sm">Submit</button>
+					</div>
+					</form>
+				</div>
+
+				<div class="settings-section">
+					<h2 class="settings-section-title">Preferences</h2>
+					<div class="setting-item">
+						<div class="setting-label">Currency</div>
+						<select class="form-control form-control-sm setting-control current-currency" name="currency">
+							<option value="$">USD ($)</option>
+							<option value="€">EUR (€)</option>
+							<option value="₹" selected>INR (₹)</option>
+							<option value="£">GBP (£)</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="settings-section">
+					<h2 class="settings-section-title">Financial Education</h2>
+					<p>Learn and improve your financial literacy with these helpful blogs:</p>
+					<ul class="blog-list">
+						<li class="blog-item">
+							<h4>The Simple Path to Wealth</h4>
+							<p>A straightforward guide to building long-term wealth through index fund investing.</p>
+							<a href="https://jlcollinsnh.com/stock-series/" target="_blank">Read More</a>
+						</li>
+						<li class="blog-item">
+							<h4>Mr. Money Mustache</h4>
+							<p>Offers unconventional wisdom on achieving financial independence and early retirement.
+							</p>
+							<a href="https://www.mrmoneymustache.com/" target="_blank">Read More</a>
+						</li>
+						<li class="blog-item">
+							<h4>NerdWallet</h4>
+							<p>Provides expert advice on a wide range of financial topics, from credit cards to
+								investing.</p>
+							<a href="https://www.nerdwallet.com/" target="_blank">Read More</a>
+						</li>
+						<li class="blog-item">
+							<h4>The Balance</h4>
+							<p>Offers clear and practical information on budgeting, saving, and managing money.</p>
+							<a href="https://www.thebalancemoney.com/" target="_blank">Read More</a>
+						</li>
+					</ul>
+				</div>
+
+
+				<div class="settings-section">
+					<h2 class="settings-section-title">Support</h2>
+					<p>Need help? Contact our support team.</p>
+					<p><i class="fas fa-envelope me-2"></i> support@pfms.com</p>
+					<p><i class="fas fa-phone me-2"></i> +91 9876543210</p>
+				</div>
+
+			</div>
+		</div>
+
+		<script>
+			document.addEventListener('DOMContentLoaded', function () {
+				const menuToggle = document.querySelector('.menu-toggle');
+				const sidebar = document.querySelector('.sidebar');
+				const logoutBtnSidebar = document.getElementById('logoutBtnSidebar');
+				const currentCurrency = document.querySelector('.current-currency');
+
+				currentCurrency.addEventListener('change', async (event) => {
+					const currency = event.target.value;
+					await fetch('/api/user/update-currency', {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/json'
+						},
+						body: JSON.stringify({ currency }),
+					});
+				});
+				const changePasswordBtn = document.getElementById('changePasswordBtn');
+				changePasswordBtn.addEventListener('click', async (event) => {
+					event.preventDefault();
+					const form = document.getElementById('changePasswordForm');
+					if(form.style.display === 'none'){
+						form.style.display = 'block';
+					}else{
+						form.style.display = 'none';
+					}
+				});
+
+				// Sidebar toggle for mobile
+				menuToggle.addEventListener('click', () => {
+					sidebar.classList.toggle('active');
+				});
+
+				// Logout functionality
+				if (logoutBtnSidebar) {
+					logoutBtnSidebar.addEventListener('click', () => {
+						alert('Logout functionality will be implemented here.');
+						window.location.href = 'login.html'; // Example redirection
+					});
+				}
+
+				// Add more JavaScript functionality for settings page controls if needed
+				const currencySelect = document.querySelector('.settings-section:nth-child(2) select');
+				if (currencySelect) {
+					currencySelect.addEventListener('change', (event) => {
+						localStorage.setItem('currency', event.target.value);
+						console.log('Currency changed to:', event.target.value);
+						// You might want to refresh transaction amounts or other relevant data here
+					});
+				}
+
+				const dateFormatSelect = document.querySelector('.settings-section:nth-child(2) select:last-child');
+				if (dateFormatSelect) {
+					dateFormatSelect.addEventListener('change', (event) => {
+						localStorage.setItem('dateFormat', event.target.value);
+						console.log('Date format changed to:', event.target.value);
+						// You might want to refresh displayed dates here
+					});
+				}
+
+				const notificationCheckboxes = document.querySelectorAll('.settings-section:nth-child(2) input[type="checkbox"]');
+				notificationCheckboxes.forEach(checkbox => {
+					checkbox.addEventListener('change', (event) => {
+						localStorage.setItem(`notification_${event.target.labels[0].textContent.trim()}`, event.target.checked);
+						console.log(`Notification preference for ${event.target.labels[0].textContent.trim()} set to:`, event.target.checked);
+						// Implement actual notification toggling logic
+					});
+				});
+
+				const exportDataBtn = document.querySelector('.settings-section:nth-child(4) .btn-primary');
+				if (exportDataBtn) {
+					exportDataBtn.addEventListener('click', () => {
+						alert('Export data functionality will be implemented here.');
+						// Implement data export logic (e.g., create CSV from stored data)
+					});
+				}
+
+				const deleteAccountBtn = document.querySelector('.settings-section:nth-child(4) .btn-danger');
+				if (deleteAccountBtn) {
+					deleteAccountBtn.addEventListener('click', () => {
+						if (confirm('Are you sure you want to delete your account? This action is irreversible.')) {
+							alert('Delete account functionality will be implemented here.');
+							// Implement account deletion logic (e.g., clear local storage, redirect to signup/login)
+						}
+					});
+				}
+
+				// Set active class on sidebar links
+				const currentPage = location.pathname.split('/').pop();
+				document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+					item.classList.remove('active');
+					const link = item.querySelector('a');
+					if (link && link.getAttribute('href') === currentPage) {
+						item.classList.add('active');
+					}
+				});
+				if (dashboardLinkSidebar) {
+					dashboardLinkSidebar.addEventListener('click', function (event) {
+						// event.preventDefault();
+						window.location.href = this.getAttribute('dashboard.html');
+					});
+				}
+
+				if (transactionsLinkSidebar) {
+					transactionsLinkSidebar.addEventListener('click', function (event) {
+						// event.preventDefault();
+						window.location.href = this.getAttribute('transaction.html');
+					});
+				}
+
+				if (accountsLinkSidebar) {
+					accountsLinkSidebar.addEventListener('click', function (event) {
+						// event.preventDefault();
+						window.location.href = this.getAttribute('accounts.html');
+					});
+				}
+
+				if (budgetsLinkSidebar) {
+					budgetsLinkSidebar.addEventListener('click', function (event) {
+						// event.preventDefault();
+						window.location.href = this.getAttribute('budgets.html');
+					});
+				}
+
+				if (settingsLinkSidebar) {
+					settingsLinkSidebar.addEventListener('click', function (event) {
+						//   event.preventDefault();
+						window.location.href = this.getAttribute('settings.html');
+					});
+				}
+				menuToggle.addEventListener('click', () => {
+					sidebar.classList.toggle('active');
+				});
+
+				// Get all sidebar menu items
+				const sidebarMenuItems = document.querySelectorAll('.sidebar-menu-item a');
+
+				// Add click event listeners to each menu item
+				sidebarMenuItems.forEach(item => {
+					item.addEventListener('click', function (event) {
+						event.preventDefault(); // Prevent the default link behavior
+						const href = this.getAttribute('href');
+					});
+					// Basic navigation logic (you might need a more robust routing solution)
+					if (href === 'dashboard.html') {
+						window.location.href = 'dashboard.html';
+					} else if (href === 'transaction.html') {
+						window.location.href = 'transaction.html';
+					} else if (href === 'accounts.html') {
+						window.location.href = 'accounts.html';
+					} else if (href === 'budgets.html') {
+						window.location.href = 'budgets.html';
+					} else if (href === 'settings.html') {
+						window.location.href = 'settings.html';
+					} else {
+						// Handle other cases or do nothing
+						console.log(`Navigating to: ${href}`);
+					}
+				});
+			});
+		</script>
+</body>
+
+</html>

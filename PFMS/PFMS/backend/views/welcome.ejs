@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to PFMS</title>
+  <style>
+	@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+	*{
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+	body{
+	}
+	.home {
+		width: 100vw;
+		min-height: 100vh;
+		background-color: #f8f9fa;
+		padding: 20px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+	.home-header-text{
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		font-family: 'Poppins', sans-serif;
+	}
+	.home-header-text-title{
+		font-size: 4rem;
+		font-weight: 600;
+		color: #4361ee;
+	}
+	.home-header-text-subtitle{
+		font-size: 1.5rem;
+		font-weight: 400;
+		color: #333;
+	}
+	.home-header-text-button{
+		font-size: 1.5rem;
+		cursor: pointer;
+		margin-top: 20px;
+		background-color: #4361ee;
+		color: #fff;
+		border: none;
+		padding: 10px 20px;
+		border-radius: 5px;
+	}
+	.home-header-text-button:hover{
+		background-color: #456dad;
+	}
+  </style>
+
+
+</head>
+<body>
+  <div class="home">
+    <div class="home-header">
+		<div class="home-header-text">
+			<h1 class="home-header-text-title">PFMS</h1>
+			<p class="home-header-text-subtitle">Manage your personal finances with ease</p>
+			<button class="home-header-text-button">Get Started</button>
+		</div>
+    </div>
+  </div>
+  <script>
+	const getStartedButton = document.querySelector('.home-header-text-button');	
+	getStartedButton.addEventListener('click', () => {
+		window.location.href = '/login';
+	});
+  </script>
+</body>
+</html>

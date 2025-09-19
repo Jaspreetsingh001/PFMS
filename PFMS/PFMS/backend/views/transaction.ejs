@@ -1,0 +1,961 @@
+``<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - PFMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="accounts.html">
+  <link rel="stylesheet" href="budgets.html">
+  <link rel="stylesheet" href="settings.html">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --primary-dark: #3a0ca3;
+            --success: #4cc9f0;
+            --success-dark: #3f8efc;
+            --danger: #f72585;
+            --danger-light: #ff758f;
+            --warning: #f8961e;
+            --info: #90e0ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --body-bg: #f0f2f5;
+            --sidebar-width: 250px;
+            --header-height: 70px;
+            --card-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0 1rem;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu-item {
+            margin-bottom: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .sidebar-menu-item a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-menu-item.active a {
+            background-color: white;
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu-item i {
+            margin-right: 0.75rem;
+            font-size: 1.125rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 1rem 1.5rem;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-dark);
+            background-color: white;
+        }
+
+        .user-info {
+            flex-grow: 1;
+            line-height: 1.3;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .logout-button {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex-grow: 1;
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            transition: var(--transition);
+        }
+
+        /* Header Styles */
+        .header {
+            height: var(--header-height);
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gray-600);
+            font-size: 1.25rem;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        .header-search {
+            position: relative;
+            width: 300px;
+        }
+
+        .header-search input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .header-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .header-search i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-icon {
+            position: relative;
+            color: var(--gray-600);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-icon:hover {
+            color: var(--primary);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Transactions Page Content */
+        .transactions-page {
+            padding: 2rem;
+        }
+
+        .transactions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .transactions-title {
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--gray-900);
+            margin: 0;
+        }
+
+        .add-transaction-button {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .add-transaction-button:hover {
+            background-color: var(--success-dark);
+        }
+
+        /* Add Transaction Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--gray-800);
+            margin: 0;
+        }
+
+        .modal-close-button {
+            background: none;
+            border: none;
+            color: var(--gray-600);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close-button:hover {
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            font-size: 0.875rem;
+            color: var(--gray-800);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gray-300);
+        }
+
+        /* Transaction Filters */
+        .transaction-filters {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input[type="date"] {
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: var(--gray-800);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .filter-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .filter-button.secondary {
+            background-color: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .filter-button.secondary:hover {
+            background-color: var(--gray-300);
+        }
+
+        /* Transaction List */
+        .transaction-list-container {
+            overflow-x: auto;
+        }
+
+        .transaction-list {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+	
+        .transaction-list th {
+            background-color: var(--gray-100);
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            white-space: nowrap;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .transaction-list td {
+            padding: 1rem 1.5rem;
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: middle;
+        }
+
+        .transaction-list tr:last-child td {
+            border-bottom: none;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .item-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .icon-income {
+            background-color: var(--success);
+        }
+
+        .icon-expense {
+            background-color: var(--danger);
+        }
+
+        .icon-transfer {
+            background-color: var(--primary);
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.2rem;
+        }
+
+        .item-category {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .item-date {
+            white-space: nowrap;
+        }
+
+        .item-amount {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .amount-positive {
+            color: var(--success);
+        }
+
+        .amount-negative {
+            color: var(--danger);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .action-button-small {
+            background: none;
+            border: none;
+            color: var(--gray-600);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.25rem;
+            border-radius: 4px;
+        }
+
+        .action-button-small:hover {
+            background-color: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-search {
+                width: 200px;
+            }
+
+            .transactions-page {
+                padding: 1.5rem 1rem;
+            }
+
+            .transactions-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .transaction-filters {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .header-search {
+                display: none;
+            }
+			
+        }
+    </style>
+</head>
+<body>
+	<%- include('partials/sidebar') %>
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search transactions...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-icon">
+                </div>
+                <div class="header-icon">
+                </div>
+            </div>
+        </div>
+
+        <div class="transactions-page">
+            <div class="transactions-header">
+                <h1 class="transactions-title">Transactions</h1>
+                <button class="add-transaction-button" id="addTransactionBtn">
+                    <i class="fas fa-plus"></i>
+                    Add Transaction
+                </button>
+            </div>
+
+            <div class="transaction-filters">
+                <div class="filter-group">
+                    <label for="filterType">Type</label>
+                    <select id="filterType">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                        <option value="transfer">Transfer</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterCategory">Category</label>
+                    <select id="filterCategory">
+                        <option value="salary">Salary</option>
+                        <option value="food">Food</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="savings">Savings</option>
+                        <option value="other-income">Other Income</option>
+                        <option value="other-expense">Other Expense</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterDate">Date</label>
+                    <input type="date" id="filterDate">
+                </div>
+                <div class="filter-actions">
+                    <button class="filter-button">Apply Filter</button>
+                    <button class="filter-button secondary">Reset</button>
+                </div>
+            </div>
+
+            <div class="transaction-list-container">
+                <table class="transaction-list">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+						<% transactions.forEach(transaction => { %>
+							<tr>
+								<td>
+									<div class="transaction-item">
+										<% if (transaction.type === 'income') { %>
+											<div class="item-icon icon-income">
+												<i class="fas fa-arrow-down"></i>
+											</div>
+										<% } else if (transaction.type === 'expense') { %>
+											<div class="item-icon icon-expense">
+												<i class="fas fa-arrow-up"></i>
+											</div>
+										<% } %>
+										<div class="item-details">
+											<div class="item-name"><%= transaction.description %></div>
+											<div class="item-category"><%= transaction.category.charAt(0).toUpperCase() + transaction.category.slice(1); %></div>
+										</div>
+									</div>
+								</td>
+								<td><%= transaction.type.charAt(0).toUpperCase() + transaction.type.slice(1); %></td>
+								<td><%= transaction.category.charAt(0).toUpperCase() + transaction.category.slice(1); %></td>
+								<td><%= transaction.date.toISOString().slice(0, 10) %></td>
+								<% if (transaction.type === 'income') { %>
+									<td class="item-amount amount-positive">+<%= userCurrency %><%= transaction.amount %></td>
+								<% } else { %>
+									<td class="item-amount amount-negative">-<%= userCurrency %><%= transaction.amount %></td>
+								<% } %>
+								<td >
+									<form action="/api/transactions/delete/<%= transaction.id %>" method="post">
+									<button class="action-button-small" onclick="">
+										<i class="fas fa-trash-alt"></i>
+									</button>
+								</form>
+								</td>
+							</tr>
+						<% }) %>
+					</tbody>
+                </table>
+				<% if(transactions.length === 0) {%>
+                <p id="noTransactions" style=" text-align: center; padding: 1rem; color: var(--gray-600);">No transactions found.</p>
+				<% } %>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="addTransactionModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="modal-title">Add New Transaction</h2>
+                    <button class="modal-close-button" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTransactionForm"  method="post" action="/api/transactions/add-transaction" >
+                        <div class="form-group">
+                            <label for="transactionType">Type</label>
+                            <select class="form-control" id="transactionType" name="type" required>
+                                <option value="">Select Type</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionCategory">Category</label>
+                            <select class="form-control" id="transactionCategory" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="salary">Salary</option>
+                                <option value="food">Food</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="savings">Savings</option>
+                                <option value="other-income">Other Income</option>
+                                <option value="other-expense">Other Expense</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionDescription">Description</label>
+                            <input type="text" class="form-control" id="transactionDescription" name="description" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionAmount">Amount</label>
+                            <input type="number" class="form-control" id="transactionAmount" step="1000" name="amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionDate">Date</label>
+                            <input type="date" class="form-control" id="transactionDate" name="date" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Transaction</button>
+                        <button type="button" class="btn btn-secondary" id="cancelAddTransaction">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const addTransactionBtn = document.getElementById('addTransactionBtn');
+            const addTransactionModal = document.getElementById('addTransactionModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelAddTransaction = document.getElementById('cancelAddTransaction');
+            const addTransactionForm = document.getElementById('addTransactionForm1');
+            const transactionsTableBody = document.getElementById('transactionsTableBody');
+            const noTransactionsMessage = document.getElementById('noTransactions');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            const logoutBtnSidebar = document.getElementById('logoutBtnSidebar'); // Assuming you want to handle logout here as well
+
+            // Sample transaction data (replace with your actual data source)
+            //renderTransactions(transactions);
+
+            addTransactionBtn.addEventListener('click', () => {
+                addTransactionModal.classList.add('active');
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                addTransactionModal.classList.remove('active');
+                addTransactionForm.reset();
+            });
+
+            cancelAddTransaction.addEventListener('click', () => {
+                addTransactionModal.classList.remove('active');
+                addTransactionForm.reset();
+            });
+
+            // Sidebar toggle for mobile
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+
+            // Logout functionality (you might want to redirect to a login page)
+
+            // Filter functionality
+            const filterTypeSelect = document.getElementById('filterType');
+            const filterCategorySelect = document.getElementById('filterCategory');
+            const filterDateInput = document.getElementById('filterDate');
+            const applyFilterButton = document.querySelector('.filter-button');
+            const resetFilterButton = document.querySelector('.filter-button.secondary');
+			
+
+			const applyFilters = () => {
+				let baseUrl = window.location.origin + '/transactions';
+				let one = false;
+				let two = false;
+				let three = false;
+				if(filterTypeSelect.value !== ''){
+					baseUrl += `?type=${filterTypeSelect.value}`;
+					one = true;
+				}
+				if(filterCategorySelect.value !== ''){
+					baseUrl += ((one) ? '&' : '?') + `category=${filterCategorySelect.value}`;
+					
+				}
+				if(filterDateInput.value !== ''){
+					baseUrl += ((one || two) ? '&' : '?') + `date=${filterDateInput.value}`;
+				}
+				window.location.href = baseUrl;
+			}
+
+
+			const resetFilters = () => {
+				window.location.href = window.location.origin + '/transactions';
+			}
+
+			applyFilterButton.addEventListener('click', () => {
+				applyFilters();
+			});
+			
+			resetFilterButton.addEventListener('click', () => {
+				resetFilters();
+			});
+        });
+    </script>
+</body>
+</html>

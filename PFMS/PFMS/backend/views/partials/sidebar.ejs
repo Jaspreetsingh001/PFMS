@@ -1,0 +1,52 @@
+<div class="sidebar">
+	<div class="sidebar-header">
+		<div class="sidebar-logo">PF</div>
+		<h1>PFMS</h1>
+	</div>
+
+	<ul class="sidebar-menu">
+		<li class="sidebar-menu-item">
+			<a href="dashboard ">
+				<i class="fas fa-th-large"></i>
+				Dashboard
+			</a>
+		</li>
+		<li class="sidebar-menu-item">
+			<a href="transactions">
+				<i class="fas fa-exchange-alt"></i>
+				Transactions
+			</a>
+		</li>
+		<li class="sidebar-menu-item">
+			<a href="accounts">
+				<i class="fas fa-wallet"></i>
+				Accounts
+			</a>
+		</li>
+		<li class="sidebar-menu-item">
+			<a href="budgets ">
+				<i class="fas fa-bullseye"></i>
+				Budgets
+			</a>
+		</li>
+		<li class="sidebar-menu-item">
+			<a href="settings ">
+				<i class="fas fa-cog"></i>
+				Settings
+			</a>
+		</li>
+	</ul>
+
+	<div class="sidebar-footer">
+		<div class="user-profile">
+			<div class="user-avatar"><%= user.fullName.charAt(0) %></div>
+			<div class="user-info">
+				<div class="user-name"><%= user.fullName.split(' ')[0] %></div>
+				<div class="user-role">User</div>
+			</div>
+			<button class="logout-button" id="logoutBtn" onclick="window.location.href = '/api/user/logout'">
+				<i class="fas fa-sign-out-alt"></i>
+			</button>
+		</div>
+	</div>
+</div>
